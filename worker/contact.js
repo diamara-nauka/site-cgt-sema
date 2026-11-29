@@ -1,18 +1,17 @@
 /**
- * Cloudflare Pages Function — /api/contact
+ * Formulaire de contact — POST /api/contact (routé par worker/index.js)
  *
  * Reçoit les messages du formulaire de contact et les envoie
  * par email via l'API Resend.
  *
- * Variables d'environnement requises (à configurer dans Cloudflare Dashboard) :
+ * Variables d'environnement requises (tableau de bord Cloudflare :
+ * Workers & Pages → site-cgt-sema → Settings → Variables and Secrets) :
  *   - RESEND_API_KEY : Clé API Resend (https://resend.com)
  *   - CONTACT_EMAIL  : Adresse email de destination (ex: contact@cgt-sema.fr)
  *   - FROM_EMAIL     : Adresse email d'envoi vérifiée dans Resend (ex: noreply@cgt-sema.fr)
  */
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
-
+export async function handleContactPost(request, env) {
   // CORS headers
   const headers = {
     "Content-Type": "application/json",
@@ -118,7 +117,7 @@ export async function onRequestPost(context) {
 }
 
 // Handle CORS preflight
-export async function onRequestOptions() {
+export function handleContactOptions() {
   return new Response(null, {
     status: 204,
     headers: {

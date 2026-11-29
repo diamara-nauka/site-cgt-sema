@@ -5,3 +5,7 @@ _site/
 
 .idea/
 .vscode/
+
+# Wrangler (Cloudflare)
+.wrangler/
+.dev.vars*

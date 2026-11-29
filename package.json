@@ -4,7 +4,8 @@
   "description": "Site web du syndicat CGT-SEMA de Montpellier",
   "scripts": {
     "dev": "npx @11ty/eleventy --serve --port 8080",
-    "build": "npx @11ty/eleventy"
+    "build": "npx @11ty/eleventy",
+    "preview": "npm run build && npx wrangler dev"
   },
   "keywords": ["cgt", "sema", "syndicat", "montpellier"],
   "author": "CGT-SEMA",
