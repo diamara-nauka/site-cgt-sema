@@ -1,19 +1,16 @@
 /* =============================================
-   CGT-SEMA — Design System (Thème Clair)
+   CGT SEMA — Design System (Thème Clair)
    Colors inspired by CGT branding
    ============================================= */
 
 :root {
   /* CGT Colors */
-  --cgt-red: #f03e3e;
-  --cgt-red-dark: #d63333;
-  --cgt-red-light: #ff6b6b;
-  --cgt-red-glow: rgba(240, 62, 62, 0.15);
-  --cgt-red-bg: rgba(240, 62, 62, 0.05);
-
-  /* Rouge officiel CGT (header) — texte blanc lisible : contraste 4.9:1 */
-  --cgt-red-brand: #E2001A;
-  --cgt-red-brand-dark: #B30015;
+  /* Rouge officiel CGT — blanc dessus et dessus blanc : contraste 4.9:1 */
+  --cgt-red: #E2001A;
+  --cgt-red-dark: #B30015;
+  --cgt-red-light: #ff6b6b; /* uniquement sur fond sombre */
+  --cgt-red-glow: rgba(226, 0, 26, 0.15);
+  --cgt-red-bg: rgba(226, 0, 26, 0.05);
 
   /* Light Neutrals */
   --bg-primary: #ffffff;
@@ -24,14 +21,15 @@
 
   --text-primary: #1a1a1a;
   --text-secondary: #555555;
-  --text-muted: #999999;
+  --text-muted: #6b6b6b;
 
   --border-subtle: rgba(0, 0, 0, 0.06);
   --border-medium: rgba(0, 0, 0, 0.1);
 
   /* Typography */
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Aucune police chargée : police système de l'appareil */
+  --font-body: system-ui, -apple-system, sans-serif;
+  --font-heading: system-ui, -apple-system, sans-serif;
 
   /* Spacing */
   --section-padding: 100px 0;
@@ -129,7 +127,7 @@ section[id] {
   z-index: 1000;
   padding: 20px 0;
   transition: all 0.4s var(--ease-out);
-  background: var(--cgt-red-brand);
+  background: var(--cgt-red);
   color: #fff;
 }
 
@@ -168,7 +166,7 @@ section[id] {
 
 .logo .logo-cgt {
   background: #fff;
-  color: var(--cgt-red-brand);
+  color: var(--cgt-red);
   padding: 0 8px;
 }
 
@@ -212,12 +210,12 @@ section[id] {
 
 .btn-contact {
   background: #fff;
-  color: var(--cgt-red-brand);
+  color: var(--cgt-red);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 
 .btn-contact:hover {
-  color: var(--cgt-red-brand-dark);
+  color: var(--cgt-red-dark);
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
@@ -261,7 +259,7 @@ section[id] {
 
 .hero {
   position: relative;
-  min-height: 100vh;
+  min-height: 75vh;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -289,7 +287,7 @@ section[id] {
   gap: 8px;
   padding: 6px 16px;
   background: var(--cgt-red-bg);
-  border: 1px solid rgba(240, 62, 62, 0.2);
+  border: 1px solid rgba(226, 0, 26, 0.2);
   border-radius: 0;
   font-size: 0.85rem;
   font-weight: 500;
@@ -551,6 +549,42 @@ section[id] {
   color: var(--text-secondary);
   line-height: 1.9;
   margin-bottom: 20px;
+}
+
+.org-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.org-points li {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.org-point-num {
+  flex-shrink: 0;
+  min-width: 28px;
+  padding-top: 2px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cgt-red);
+}
+
+.org-points h3 {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.org-text .org-points p {
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 0;
 }
 
 .org-quote {
@@ -1012,6 +1046,7 @@ section[id] {
 }
 
 .contact-details {
+  list-style: none;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -1019,7 +1054,7 @@ section[id] {
 
 .contact-detail {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 16px;
 }
 
@@ -1104,6 +1139,17 @@ section[id] {
   min-height: 180px;
   resize: vertical;
   line-height: 1.7;
+}
+
+.form-select,
+.form-select:focus {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23555555' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
 }
 
 .form-hint {
@@ -1255,7 +1301,7 @@ section[id] {
 
 .footer-bottom p {
   font-size: 0.8rem;
-  color: #666;
+  color: #8a8a8a;
 }
 
 /* =============================================
@@ -1321,7 +1367,7 @@ section[id] {
     height: 100vh;
     width: 300px;
     max-width: 85vw;
-    background: var(--cgt-red-brand);
+    background: var(--cgt-red);
     flex-direction: column;
     padding: 100px 40px 40px;
     gap: 8px;

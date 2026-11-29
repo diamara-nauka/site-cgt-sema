@@ -23,7 +23,15 @@ export async function onRequestPost(context) {
 
   try {
     const body = await request.json();
-    const { name, email, message } = body;
+    const { name, email, message, objet } = body;
+
+    // Objet de la demande : liste fermée, sinon « Autre demande »
+    const OBJETS = {
+      adhesion: "Adhésion",
+      droits: "Question sur mes droits",
+      autre: "Autre demande",
+    };
+    const objetLabel = OBJETS[objet] || OBJETS.autre;
 
     // Validation
     if (!message || message.trim().length === 0) {
@@ -44,10 +52,14 @@ export async function onRequestPost(context) {
     const emailHtml = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto;">
         <div style="background: #E2001A; padding: 24px 32px; border-radius: 8px 8px 0 0;">
-          <h1 style="color: #fff; margin: 0; font-size: 20px;">Nouveau message — CGT-SEMA</h1>
+          <h1 style="color: #fff; margin: 0; font-size: 20px;">Nouveau message — CGT SEMA</h1>
         </div>
         <div style="background: #1a1a1a; padding: 32px; border-radius: 0 0 8px 8px; color: #e0e0e0;">
           <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
+            <tr>
+              <td style="padding: 8px 0; color: #888; width: 80px;">Objet</td>
+              <td style="padding: 8px 0; color: #f0f0f0;">${objetLabel}</td>
+            </tr>
             <tr>
               <td style="padding: 8px 0; color: #888; width: 80px;">Nom</td>
               <td style="padding: 8px 0; color: #f0f0f0;">${name || "Non renseigné"}</td>
@@ -61,7 +73,7 @@ export async function onRequestPost(context) {
             <p style="margin: 0; white-space: pre-wrap; line-height: 1.7; color: #e0e0e0;">${message.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
           </div>
           <p style="margin-top: 24px; font-size: 12px; color: #666;">
-            Ce message a été envoyé depuis le formulaire de contact du site CGT-SEMA.
+            Ce message a été envoyé depuis le formulaire de contact du site CGT SEMA.
           </p>
         </div>
       </div>
@@ -75,9 +87,9 @@ export async function onRequestPost(context) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: env.FROM_EMAIL || "CGT-SEMA <noreply@cgt-sema.fr>",
+        from: env.FROM_EMAIL || "CGT SEMA <noreply@cgt-sema.fr>",
         to: [env.CONTACT_EMAIL || "contact@cgt-sema.fr"],
-        subject: `[CGT-SEMA] Nouveau message${name ? ` de ${name}` : ""}`,
+        subject: `[CGT SEMA] ${objetLabel}${name ? ` — ${name}` : ""}`,
         html: emailHtml,
         reply_to: email || undefined,
       }),

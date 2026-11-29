@@ -4,7 +4,6 @@ module.exports = function (eleventyConfig) {
 
   // Passthrough copy for static assets
   eleventyConfig.addPassthroughCopy("src/css");
-  eleventyConfig.addPassthroughCopy("src/img");
 
   return {
     dir: {
