@@ -298,7 +298,6 @@ section[id] {
   font-weight: 500;
   color: var(--cgt-red);
   margin-bottom: 32px;
-  animation: fadeInUp 0.8s var(--ease-out) 0.2s both;
 }
 
 .hero-badge svg {
@@ -312,7 +311,6 @@ section[id] {
   letter-spacing: -2px;
   margin-bottom: 24px;
   color: var(--text-primary);
-  animation: fadeInUp 0.8s var(--ease-out) 0.4s both;
 }
 
 .hero h1 .highlight {
@@ -338,14 +336,12 @@ section[id] {
   max-width: 600px;
   line-height: 1.8;
   margin-bottom: 40px;
-  animation: fadeInUp 0.8s var(--ease-out) 0.6s both;
 }
 
 .hero-actions {
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
-  animation: fadeInUp 0.8s var(--ease-out) 0.8s both;
 }
 
 .btn-primary {
@@ -1322,43 +1318,6 @@ section[id] {
 }
 
 /* =============================================
-   Animations
-   ============================================= */
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: all 0.8s var(--ease-out);
-}
-
-.reveal.revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Stagger delays for children */
-.reveal-delay-1 {
-  transition-delay: 0.1s;
-}
-.reveal-delay-2 {
-  transition-delay: 0.2s;
-}
-.reveal-delay-3 {
-  transition-delay: 0.3s;
-}
-
-/* =============================================
    Responsive
    ============================================= */
 
@@ -1469,11 +1428,6 @@ section[id] {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
   }
 }
 
