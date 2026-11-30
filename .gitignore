@@ -1,5 +1,7 @@
 node_modules/
-_site/
+# Astro
+dist/
+.astro/
 .env
 .DS_Store
 
@@ -9,3 +11,5 @@ _site/
 # Wrangler (Cloudflare)
 .wrangler/
 .dev.vars*
+
+.claude/

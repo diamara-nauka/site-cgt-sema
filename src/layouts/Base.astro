@@ -1,16 +1,26 @@
-<!DOCTYPE html>
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "CGT SEMA Montpellier — Syndicat des sociétés d'études",
+  description = "La CGT SEMA regroupe les travailleurs et les travailleuses des sociétés d'études sur Montpellier et son agglomération.",
+} = Astro.props;
+
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      {{ title | default("CGT SEMA Montpellier — Syndicat des sociétés d'études") }}
-    </title>
-    <meta
-      name="description"
-      content="{{ description | default("La CGT SEMA regroupe les travailleurs et les travailleuses des sociétés d'études sur Montpellier et son agglomération.") }}"
-    />
-    <link rel="stylesheet" href="/css/style.css" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
   </head>
   <body>
     <!-- Header -->
@@ -50,7 +60,7 @@
     </header>
 
     <!-- Main Content -->
-    <main>{{ content | safe }}</main>
+    <main><slot /></main>
 
     <!-- Footer -->
     <footer class="site-footer" id="site-footer">
@@ -82,7 +92,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; {{ year }} CGT SEMA Montpellier — Tous droits réservés</p>
+        <p>&copy; {year} CGT SEMA Montpellier — Tous droits réservés</p>
       </div>
     </footer>
 

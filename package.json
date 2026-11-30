@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "description": "Site web du syndicat CGT-SEMA de Montpellier",
   "scripts": {
-    "dev": "npx @11ty/eleventy --serve --port 8080",
-    "build": "npx @11ty/eleventy",
-    "preview": "npm run build && npx wrangler dev"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro build && astro preview",
+    "deploy": "astro build && wrangler deploy"
   },
   "keywords": [
     "cgt",
@@ -15,8 +16,10 @@
   ],
   "author": "CGT-SEMA",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
-    "@11ty/eleventy": "^3.1.7"
+    "@astrojs/cloudflare": "^14.4.9",
+    "astro": "^7.4.13",
+    "wrangler": "^4.169.1"
   }
 }

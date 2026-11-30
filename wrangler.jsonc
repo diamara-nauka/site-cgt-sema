@@ -1,17 +1,14 @@
 {
-  // Worker Cloudflare : site statique Eleventy + API du formulaire de contact
+  // Worker Cloudflare généré par Astro (@astrojs/cloudflare) :
+  // pages prérendues servies en statique + route /api/contact à la demande.
+  // `main` et le dossier des assets sont fournis par l'adaptateur.
   "name": "site-cgt-sema",
-  "main": "worker/index.js",
   "compatibility_date": "2026-11-27",
   "observability": {
     "enabled": true,
   },
   "assets": {
-    // Fichiers générés par `npm run build`
-    "directory": "./_site",
     "binding": "ASSETS",
-    // Seules les routes /api/* passent par le Worker ; le reste est servi en statique
-    "run_worker_first": ["/api/*"],
   },
   "workers_dev": true,
   // Conserve les variables définies dans le tableau de bord Cloudflare

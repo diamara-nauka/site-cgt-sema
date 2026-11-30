@@ -1,5 +1,8 @@
 /**
- * Formulaire de contact — POST /api/contact (routé par worker/index.js)
+ * Formulaire de contact — POST /api/contact
+ *
+ * Route Astro rendue à la demande dans le Worker Cloudflare
+ * (adaptateur @astrojs/cloudflare), le reste du site étant prérendu.
  *
  * Reçoit les messages du formulaire de contact et les envoie
  * par email via l'API Resend.
@@ -9,9 +12,15 @@
  *   - RESEND_API_KEY : Clé API Resend (https://resend.com)
  *   - CONTACT_EMAIL  : Adresse email de destination (ex: contact@cgt-sema.fr)
  *   - FROM_EMAIL     : Adresse email d'envoi vérifiée dans Resend (ex: noreply@cgt-sema.fr)
+ * En local : fichier .dev.vars (non versionné), lu par `astro dev`.
  */
 
-export async function handleContactPost(request, env) {
+import { env } from "cloudflare:workers";
+
+// Exécutée dans le Worker, pas prérendue au build
+export const prerender = false;
+
+export async function POST({ request }) {
   // CORS headers
   const headers = {
     "Content-Type": "application/json",
@@ -121,7 +130,7 @@ export async function handleContactPost(request, env) {
 }
 
 // Handle CORS preflight
-export function handleContactOptions() {
+export function OPTIONS() {
   return new Response(null, {
     status: 204,
     headers: {
@@ -129,5 +138,13 @@ export function handleContactOptions() {
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
     },
+  });
+}
+
+// Toute autre méthode (GET, PUT…) : 405
+export function ALL() {
+  return new Response("Method Not Allowed", {
+    status: 405,
+    headers: { Allow: "POST, OPTIONS" },
   });
 }

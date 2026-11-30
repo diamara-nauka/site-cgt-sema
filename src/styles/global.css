@@ -1476,3 +1476,10 @@ section[id] {
     transform: none;
   }
 }
+
+/* Bouton d'envoi du formulaire : icône qui tourne pendant l'envoi */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

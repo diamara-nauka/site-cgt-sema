@@ -1,9 +1,11 @@
 ---
-layout: base.njk
-title: "CGT SEMA Montpellier — Syndicat des salarié·es des sociétés d'études"
-description: "La CGT SEMA regroupe les travailleurs et les travailleuses des sociétés d'études sur Montpellier et son agglomération. Se syndiquer, c'est ne pas rester isolé·e."
+import Base from "../layouts/Base.astro";
+
+const title = "CGT SEMA Montpellier — Syndicat des salarié·es des sociétés d'études";
+const description = "La CGT SEMA regroupe les travailleurs et les travailleuses des sociétés d'études sur Montpellier et son agglomération. Se syndiquer, c'est ne pas rester isolé·e.";
 ---
 
+<Base title={title} description={description}>
 <!-- Hero -->
 <section class="hero" id="hero">
   <div class="hero-content">
@@ -640,3 +642,4 @@ description: "La CGT SEMA regroupe les travailleurs et les travailleuses des soc
     </p>
   </div>
 </section>
+</Base>

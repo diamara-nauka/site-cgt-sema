@@ -1,9 +1,11 @@
 ---
-layout: base.njk
-title: "Contact — CGT SEMA Montpellier"
-description: "Contactez le syndicat CGT SEMA de Montpellier. Écrivez-nous pour toute question, demande d'information ou pour rejoindre le syndicat."
+import Base from "../layouts/Base.astro";
+
+const title = "Contact — CGT SEMA Montpellier";
+const description = "Contactez le syndicat CGT SEMA de Montpellier. Écrivez-nous pour toute question, demande d'information ou pour rejoindre le syndicat.";
 ---
 
+<Base title={title} description={description}>
 <section class="contact-page" id="contact-page">
   <div class="contact-inner">
     <!-- Left: Info -->
@@ -234,11 +236,4 @@ description: "Contactez le syndicat CGT SEMA de Montpellier. Écrivez-nous pour 
     }
   });
 </script>
-
-<style>
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-</style>
+</Base>
