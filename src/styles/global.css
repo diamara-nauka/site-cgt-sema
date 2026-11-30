@@ -131,7 +131,9 @@ section[id] {
   right: 0;
   z-index: 1000;
   padding: 20px 0;
-  transition: all 0.4s var(--ease-out);
+  transition:
+    padding 0.4s var(--ease-out),
+    box-shadow 0.4s var(--ease-out);
   background: var(--cgt-red);
   color: #fff;
 }
@@ -170,14 +172,10 @@ section[id] {
 }
 
 .logo-mark {
+  width: 42px;
   height: 40px;
-  width: auto;
   flex-shrink: 0;
-  transition: height 0.4s var(--ease-out);
-}
-
-.site-header.scrolled .logo-mark {
-  height: 34px;
+  display: block;
 }
 
 .logo .logo-sema {
@@ -1262,6 +1260,7 @@ section[id] {
   width: 36px;
   height: 48px;
   flex-shrink: 0;
+  display: block;
 }
 
 .footer-logo .logo-sema {

@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import LogoCgt from "../components/LogoCgt.astro";
 
 interface Props {
   title?: string;
@@ -31,14 +32,8 @@ const year = new Date().getFullYear();
     <header class="site-header" id="site-header">
       <div class="header-inner">
         <a href="/" class="logo" id="logo">
-          <img
-            src="/logo-cgt-mark.svg"
-            alt="CGT"
-            class="logo-mark"
-            width="42"
-            height="40"
-          />
-          <span class="logo-sema">SEMA</span>
+          <LogoCgt variant="mark" class="logo-mark" />
+          <span class="sr-only">CGT </span><span class="logo-sema">SEMA</span>
         </a>
         <nav class="nav" id="main-nav">
           <a href="/#presentation" class="nav-link">
@@ -88,14 +83,8 @@ const year = new Date().getFullYear();
       <div class="footer-inner">
         <div class="footer-brand">
           <span class="footer-logo">
-            <img
-              src="/logo-cgt.svg"
-              alt="CGT"
-              class="footer-logo-img"
-              width="36"
-              height="48"
-            />
-            <span class="logo-sema">SEMA</span>
+            <LogoCgt variant="flag" class="footer-logo-img" />
+            <span class="sr-only">CGT </span><span class="logo-sema">SEMA</span>
           </span>
           <p class="footer-tagline">
             Syndicat CGT des salarié·es des sociétés d’études — Montpellier et
