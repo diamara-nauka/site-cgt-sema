@@ -61,7 +61,7 @@ export async function POST({ request }) {
     // Build email content
     const emailHtml = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto;">
-        <div style="background: #E2001A; padding: 24px 32px; border-radius: 8px 8px 0 0;">
+        <div style="background: #D11313; padding: 24px 32px; border-radius: 8px 8px 0 0;">
           <h1 style="color: #fff; margin: 0; font-size: 20px;">Nouveau message — CGT SEMA</h1>
         </div>
         <div style="background: #1a1a1a; padding: 32px; border-radius: 0 0 8px 8px; color: #e0e0e0;">
@@ -79,7 +79,7 @@ export async function POST({ request }) {
               <td style="padding: 8px 0; color: #f0f0f0;">${email || "Non renseigné"}</td>
             </tr>
           </table>
-          <div style="background: #252525; border-left: 3px solid #E2001A; padding: 20px; border-radius: 4px;">
+          <div style="background: #252525; border-left: 3px solid #D11313; padding: 20px; border-radius: 4px;">
             <p style="margin: 0; white-space: pre-wrap; line-height: 1.7; color: #e0e0e0;">${message.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
           </div>
           <p style="margin-top: 24px; font-size: 12px; color: #666;">
