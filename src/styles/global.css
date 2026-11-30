@@ -1050,44 +1050,6 @@ section[id] {
   font-size: 1.05rem;
   color: var(--text-secondary);
   line-height: 1.8;
-  margin-bottom: 40px;
-}
-
-.contact-details {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.contact-detail {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-}
-
-.contact-detail-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-sm);
-  background: var(--cgt-red-bg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--cgt-red);
-  flex-shrink: 0;
-}
-
-.contact-detail-text {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-}
-
-.contact-detail-text strong {
-  display: block;
-  color: var(--text-primary);
-  font-weight: 600;
-  margin-bottom: 2px;
 }
 
 /* Contact Form */
