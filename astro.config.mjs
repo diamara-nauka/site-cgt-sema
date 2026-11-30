@@ -13,6 +13,10 @@ export default defineConfig({
   }),
   // Pas de sessions : évite la création automatique d'un KV « SESSION »
   session: false,
+  // La compression HTML d'Astro supprime les retours à la ligne entre un mot
+  // et une balise (« regroupe\n<strong>les… » → « regroupe<strong>les… ») :
+  // des mots se retrouvent collés. On garde les espaces tels quels.
+  compressHTML: false,
   build: {
     // /contact/ → contact/index.html
     format: "directory",
