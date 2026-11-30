@@ -8,7 +8,7 @@ import cloudflare from "@astrojs/cloudflare";
 export default defineConfig({
   output: "static",
   adapter: cloudflare({
-    // Aucune image sur le site : pas de traitement, pas de binding Cloudflare Images
+    // Images statiques (logos SVG / favicons) dans public/ : pas de traitement, pas de binding Cloudflare Images
     imageService: "passthrough",
   }),
   // Pas de sessions : évite la création automatique d'un KV « SESSION »

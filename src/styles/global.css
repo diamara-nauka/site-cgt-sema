@@ -161,7 +161,7 @@ section[id] {
   letter-spacing: -0.5px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   transition: transform 0.3s var(--ease-spring);
 }
 
@@ -169,14 +169,21 @@ section[id] {
   transform: scale(1.03);
 }
 
-.logo .logo-cgt {
-  background: #fff;
-  color: var(--cgt-red);
-  padding: 0 8px;
+.logo-mark {
+  height: 40px;
+  width: auto;
+  flex-shrink: 0;
+  transition: height 0.4s var(--ease-out);
+}
+
+.site-header.scrolled .logo-mark {
+  height: 34px;
 }
 
 .logo .logo-sema {
   color: #fff;
+  line-height: 1;
+  padding-top: 8px;
 }
 
 .nav {
@@ -1242,20 +1249,25 @@ section[id] {
 
 .footer-logo {
   font-family: var(--font-heading);
-  font-size: 1.3rem;
+  font-size: 1.4rem;
   font-weight: 800;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  letter-spacing: -0.5px;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 10px;
   margin-bottom: 16px;
 }
 
-.footer-logo .logo-cgt {
-  color: var(--cgt-red-light);
+.footer-logo-img {
+  width: 36px;
+  height: 48px;
+  flex-shrink: 0;
 }
 
 .footer-logo .logo-sema {
   color: #fff;
+  line-height: 1;
+  padding-bottom: 6px;
 }
 
 .footer-tagline {
