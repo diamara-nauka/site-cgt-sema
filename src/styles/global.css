@@ -130,16 +130,9 @@ section[id] {
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 20px 0;
-  transition:
-    padding 0.4s var(--ease-out),
-    box-shadow 0.4s var(--ease-out);
+  padding: 12px 0;
   background: var(--cgt-red);
   color: #fff;
-}
-
-.site-header.scrolled {
-  padding: 12px 0;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
@@ -164,16 +157,11 @@ section[id] {
   display: flex;
   align-items: center;
   gap: 10px;
-  transition: transform 0.3s var(--ease-spring);
-}
-
-.logo:hover {
-  transform: scale(1.03);
 }
 
 .logo-mark {
-  width: 42px;
-  height: 40px;
+  width: 36px;
+  height: 34px;
   flex-shrink: 0;
   display: block;
 }
@@ -181,7 +169,7 @@ section[id] {
 .logo .logo-sema {
   color: #fff;
   line-height: 1;
-  padding-top: 8px;
+  padding-top: 6px;
 }
 
 .nav {
