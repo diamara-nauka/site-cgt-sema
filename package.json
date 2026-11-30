@@ -7,7 +7,12 @@
     "build": "npx @11ty/eleventy",
     "preview": "npm run build && npx wrangler dev"
   },
-  "keywords": ["cgt", "sema", "syndicat", "montpellier"],
+  "keywords": [
+    "cgt",
+    "sema",
+    "syndicat",
+    "montpellier"
+  ],
   "author": "CGT-SEMA",
   "license": "ISC",
   "type": "commonjs",

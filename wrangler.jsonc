@@ -4,17 +4,17 @@
   "main": "worker/index.js",
   "compatibility_date": "2026-11-27",
   "observability": {
-    "enabled": true
+    "enabled": true,
   },
   "assets": {
     // Fichiers générés par `npm run build`
     "directory": "./_site",
     "binding": "ASSETS",
     // Seules les routes /api/* passent par le Worker ; le reste est servi en statique
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*"],
   },
   "workers_dev": true,
   // Conserve les variables définies dans le tableau de bord Cloudflare
   // (CONTACT_EMAIL, FROM_EMAIL) au lieu de les effacer à chaque déploiement
-  "keep_vars": true
+  "keep_vars": true,
 }

@@ -34,16 +34,18 @@ export async function handleContactPost(request, env) {
 
     // Validation
     if (!message || message.trim().length === 0) {
-      return new Response(
-        JSON.stringify({ error: "Le message est requis." }),
-        { status: 400, headers }
-      );
+      return new Response(JSON.stringify({ error: "Le message est requis." }), {
+        status: 400,
+        headers,
+      });
     }
 
     if (message.trim().length > 5000) {
       return new Response(
-        JSON.stringify({ error: "Le message est trop long (max 5000 caractères)." }),
-        { status: 400, headers }
+        JSON.stringify({
+          error: "Le message est trop long (max 5000 caractères).",
+        }),
+        { status: 400, headers },
       );
     }
 
@@ -98,20 +100,22 @@ export async function handleContactPost(request, env) {
       const errorData = await resendResponse.json();
       console.error("Resend error:", JSON.stringify(errorData));
       return new Response(
-        JSON.stringify({ error: "Erreur lors de l'envoi du message. Veuillez réessayer." }),
-        { status: 500, headers }
+        JSON.stringify({
+          error: "Erreur lors de l'envoi du message. Veuillez réessayer.",
+        }),
+        { status: 500, headers },
       );
     }
 
     return new Response(
       JSON.stringify({ success: true, message: "Message envoyé avec succès." }),
-      { status: 200, headers }
+      { status: 200, headers },
     );
   } catch (err) {
     console.error("Contact function error:", err);
     return new Response(
       JSON.stringify({ error: "Une erreur inattendue est survenue." }),
-      { status: 500, headers }
+      { status: 500, headers },
     );
   }
 }
