@@ -1,85 +1,45 @@
 ---
 import Base from "../layouts/Base.astro";
 
-const title = "CGT SEMA Montpellier — Syndicat des salarié·es des sociétés d'études";
-const description = "La CGT SEMA regroupe les travailleurs et les travailleuses des sociétés d'études sur Montpellier et son agglomération. Se syndiquer, c'est ne pas rester isolé·e.";
+const title =
+  "CGT SEMA Montpellier — Syndicat des salarié·es des sociétés d'études";
+const description =
+  "La CGT SEMA regroupe les travailleurs et les travailleuses des sociétés d'études sur Montpellier et son agglomération. Se syndiquer, c'est ne pas rester isolé·e.";
 ---
 
 <Base title={title} description={description}>
-<!-- Hero -->
-<section class="hero" id="hero">
-  <div class="hero-content">
-    <div class="hero-badge">
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        aria-hidden="true"
-      >
-        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-        <circle cx="12" cy="10" r="3" />
-      </svg>
-      Montpellier &amp; agglomération
-    </div>
-    <h1>
-      Le syndicat CGT<br />
-      des salarié·es des<br />
-      <span class="highlight">sociétés d’études</span>
-    </h1>
-    <p class="hero-subtitle">
-      La CGT SEMA regroupe les travailleurs et les travailleuses des sociétés
-      d’études sur Montpellier et son agglomération.
-    </p>
-    <div class="hero-actions">
-      <a
-        href="/contact/?objet=adhesion"
-        class="btn btn-primary"
-        id="hero-cta-join"
-      >
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
         <svg
-          width="18"
-          height="18"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
           stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
           aria-hidden="true"
         >
-          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-          <circle cx="8.5" cy="7" r="4" />
-          <line x1="20" y1="8" x2="20" y2="14" />
-          <line x1="23" y1="11" x2="17" y2="11" />
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+          <circle cx="12" cy="10" r="3" />
         </svg>
-        Rejoignez-nous
-      </a>
-      <a href="#presentation" class="btn btn-outline" id="hero-cta-discover">
-        Découvrir la CGT SEMA
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- Qui sommes-nous -->
-<section class="section section-presentation" id="presentation">
-  <div class="section-inner">
-    <div class="pres-grid">
-      <div class="pres-text reveal">
-        <span class="section-label">Qui sommes-nous</span>
-        <h2 class="section-title">La CGT SEMA</h2>
-        <p class="pres-lead">
-          La CGT SEMA est un syndicat qui regroupe
-          <strong
-            >les travailleurs et les travailleuses des sociétés d’études</strong
-          >
-          sur Montpellier et son agglomération.
-        </p>
+        Montpellier &amp; agglomération
+      </div>
+      <h1>
+        Le syndicat CGT
+        <br />
+        des salarié·es des
+        <br />
+        <span class="highlight">sociétés d’études</span>
+      </h1>
+      <p class="hero-subtitle">
+        La CGT SEMA regroupe les travailleurs et les travailleuses des sociétés
+        d’études sur Montpellier et son agglomération.
+      </p>
+      <div class="hero-actions">
         <a
           href="/contact/?objet=adhesion"
           class="btn btn-primary"
-          id="pres-cta-join"
+          id="hero-cta-join"
         >
           <svg
             width="18"
@@ -99,351 +59,35 @@ const description = "La CGT SEMA regroupe les travailleurs et les travailleuses 
           </svg>
           Rejoignez-nous
         </a>
-      </div>
-      <div class="affiliations reveal reveal-delay-1">
-        <p class="affiliations-intro">
-          Au sein de la Confédération Générale du Travail (CGT), la CGT SEMA est
-          rattachée&nbsp;:
-        </p>
-        <ul class="affiliation-list">
-          <li>
-            <a
-              class="affiliation-card"
-              href="https://fsetud-cgt.fr/"
-              target="_blank"
-              rel="noopener"
-            >
-              <span class="affiliation-level">National</span>
-              <span class="affiliation-name"
-                >à la Fédération CGT des Sociétés d’études</span
-              >
-              <span class="affiliation-url">
-                fsetud-cgt.fr
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-                  />
-                  <polyline points="15 3 21 3 21 9" />
-                  <line x1="10" y1="14" x2="21" y2="3" />
-                </svg>
-                <span class="sr-only">(nouvel onglet)</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a
-              class="affiliation-card"
-              href="https://www.cgtmontpellier.fr/"
-              target="_blank"
-              rel="noopener"
-            >
-              <span class="affiliation-level">Local</span>
-              <span class="affiliation-name"
-                >à l’Union Locale CGT de Montpellier</span
-              >
-              <span class="affiliation-url">
-                cgtmontpellier.fr
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-                  />
-                  <polyline points="15 3 21 3 21 9" />
-                  <line x1="10" y1="14" x2="21" y2="3" />
-                </svg>
-                <span class="sr-only">(nouvel onglet)</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a
-              class="affiliation-card"
-              href="https://herault.cgt.fr/"
-              target="_blank"
-              rel="noopener"
-            >
-              <span class="affiliation-level">Départemental</span>
-              <span class="affiliation-name"
-                >à l’Union Départementale CGT de l’Hérault</span
-              >
-              <span class="affiliation-url">
-                herault.cgt.fr
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-                  />
-                  <polyline points="15 3 21 3 21 9" />
-                  <line x1="10" y1="14" x2="21" y2="3" />
-                </svg>
-                <span class="sr-only">(nouvel onglet)</span>
-              </span>
-            </a>
-          </li>
-        </ul>
+        <a href="#presentation" class="btn btn-outline" id="hero-cta-discover">
+          Découvrir la CGT SEMA
+        </a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Organisation -->
-<section class="section section-organisation" id="organisation">
-  <div class="section-inner">
-    <div class="org-content">
-      <div class="org-text reveal">
-        <span class="section-label">Notre organisation</span>
-        <h2 class="section-title">
-          Un mode d'organisation adapté aux réalités du terrain
-        </h2>
-        <p>
-          La CGT SEMA s’adresse aux salarié·es des sociétés d’études, souvent
-          isolé·es dans leur entreprise. Son fonctionnement repose sur trois
-          piliers&nbsp;:
-        </p>
-        <ol class="org-points">
-          <li>
-            <span class="org-point-num" aria-hidden="true">01</span>
-            <div>
-              <h3>Syndiquer les isolé·es</h3>
-              <p>
-                Permettre à chaque salarié·e, même seul·e dans son entreprise,
-                de rejoindre un collectif.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span class="org-point-num" aria-hidden="true">02</span>
-            <div>
-              <h3>Se réunir régulièrement</h3>
-              <p>
-                De nombreuses réunions à la
-                <strong>Maison des syndicats de Montpellier</strong> pour
-                construire des revendications communes.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span class="org-point-num" aria-hidden="true">03</span>
-            <div>
-              <h3>Agir avec l’Union locale</h3>
-              <p>
-                Un <strong>lien actif avec l’Union locale CGT</strong> de
-                Montpellier.
-              </p>
-            </div>
-          </li>
-        </ol>
-      </div>
-      <div class="reveal reveal-delay-1">
-        <div class="org-quote">
-          <p>
-            « Le syndicat SEMA a choisi un mode d'organisation qui permet la
-            syndicalisation de camarades isolé·es qui travaillent dans des
-            bureaux d'études afin de mener une réflexion collective sur des
-            revendications communes. Afin d'impulser une dynamique de groupe, le
-            SEMA organise de nombreuses réunions au sein de la Maison des
-            syndicats et restent en lien actif avec notre Union locale. »
+  <!-- Qui sommes-nous -->
+  <section class="section section-presentation" id="presentation">
+    <div class="section-inner">
+      <div class="pres-grid">
+        <div class="pres-text reveal">
+          <span class="section-label">Qui sommes-nous</span>
+          <h2 class="section-title">La CGT SEMA</h2>
+          <p class="pres-lead">
+            La CGT SEMA est un syndicat qui regroupe
+            <strong>
+              les travailleurs et les travailleuses des sociétés d’études
+            </strong>
+            sur Montpellier et son agglomération.
           </p>
-          <cite>— Extrait des textes statutaires du SEMA</cite>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Se syndiquer -->
-<section class="section section-adherer" id="adherer">
-  <div class="section-inner">
-    <span class="section-label reveal">Se syndiquer</span>
-    <h2 class="manifesto reveal">
-      Se syndiquer, c’est d’abord exprimer la volonté de
-      <em>ne pas rester isolé·e</em>, d’être acteur ou actrice de son avenir, de
-      prendre en mains ses affaires.
-    </h2>
-    <div class="adherer-grid">
-      <div class="adherer-text reveal">
-        <p>
-          La CGT invite chacune et chacun de ses syndiqué·es à
-          <strong
-            >prendre sa place dans l’action et l’activité syndicale, à s’y
-            investir, à s’y épanouir</strong
+          <a
+            href="/contact/?objet=adhesion"
+            class="btn btn-primary"
+            id="pres-cta-join"
           >
-          selon ses souhaits et ses possibilités. Car la CGT, ce n’est pas
-          «&nbsp;les autres&nbsp;»&nbsp;; la vraie force de la CGT, c’est
-          l’action conjuguée et cohérente de ses adhérent·es pour améliorer la
-          situation de toutes et tous.
-        </p>
-        <p>
-          La CGT se construit au travers et par la participation des
-          syndiqué·es. Leur diversité et leurs différences conjuguées au
-          respect, à la tolérance, à l’écoute et à la démocratie font toute la
-          richesse et le dynamisme de la CGT.
-        </p>
-      </div>
-      <ul class="adherer-rights reveal reveal-delay-1">
-        <li class="right-item">
-          <div class="right-icon" aria-hidden="true">
             <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            </svg>
-          </div>
-          <div>
-            <h3>Un droit pour chaque salarié</h3>
-            <p>
-              <strong>Se syndiquer est un droit pour chaque salarié</strong>,
-              tout comme participer à la vie et au fonctionnement de la CGT en
-              acquittant une cotisation.
-            </p>
-          </div>
-        </li>
-        <li class="right-item">
-          <div class="right-icon" aria-hidden="true">
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-            </svg>
-          </div>
-          <div>
-            <h3>Formation et information</h3>
-            <p>
-              Cet engagement ouvre notamment le
-              <strong>droit à la formation syndicale</strong> et celui de
-              recevoir de l’information (tracts, bulletins fédéraux, infos
-              locales ou départementales, publications confédérales).
-            </p>
-          </div>
-        </li>
-      </ul>
-    </div>
-    <div class="adherer-footer reveal">
-      <a
-        href="/contact/?objet=adhesion"
-        class="btn btn-primary"
-        id="adherer-cta-join"
-      >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-          <circle cx="8.5" cy="7" r="4" />
-          <line x1="20" y1="8" x2="20" y2="14" />
-          <line x1="23" y1="11" x2="17" y2="11" />
-        </svg>
-        Rejoignez-nous
-      </a>
-      <p class="source">
-        Texte issu de
-        <a href="https://www.cgt.fr/" target="_blank" rel="noopener"
-          >cgt.fr<span class="sr-only"> (nouvel onglet)</span></a
-        >
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- Valeurs de la CGT -->
-<section class="section section-valeurs" id="valeurs">
-  <div class="section-inner valeurs-grid">
-    <div class="valeurs-intro reveal">
-      <span class="section-label">Nos valeurs</span>
-      <h2 class="section-title">Valeurs de la CGT</h2>
-      <p>
-        Les valeurs de la CGT, partagées par les syndicats qui la composent,
-        sont décrites dans le préambule de ses statuts, adoptés au
-        51<sup>e</sup>&nbsp;congrès en 2016.
-      </p>
-      <ul class="value-tags" aria-label="Idéaux défendus par la CGT">
-        <li>Liberté</li>
-        <li>Égalité</li>
-        <li>Justice</li>
-        <li>Laïcité</li>
-        <li>Fraternité</li>
-        <li>Solidarité</li>
-      </ul>
-    </div>
-    <figure class="statuts reveal reveal-delay-1">
-      <blockquote class="statuts-quote">
-        <p>
-          «&nbsp;Le syndicalisme est né de la double volonté des salariés de
-          défendre leurs intérêts immédiats et de participer à la transformation
-          de la société.
-        </p>
-        <p>
-          Depuis sa création, il a joué un rôle déterminant dans la conquête de
-          garanties sociales qui ont contribué à changer la condition humaine.
-        </p>
-        <p>
-          Fidèle à ses origines, à la charte d’Amiens de 1906, héritière des
-          valeurs humanistes et internationalistes qui ont présidé à sa
-          constitution, considérant la pleine validité des principes
-          d’indépendance, de démocratie, de respect mutuel et de cohésion
-          contenus dans le préambule des statuts de 1936 (intégré aux présents
-          statuts), la Confédération Générale du Travail défend les intérêts de
-          tous les salariés sans exclusive, en tous temps et en tous lieux. Elle
-          intervient en conséquence librement sur tous les champs de la vie
-          sociale, elle participe au mouvement de transformation sociale.
-        </p>
-        <details class="statuts-more">
-          <summary>
-            <span class="more-open">Lire la suite du préambule</span>
-            <span class="more-close">Masquer la suite</span>
-            <svg
-              width="16"
-              height="16"
+              width="18"
+              height="18"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -452,194 +96,554 @@ const description = "La CGT SEMA regroupe les travailleurs et les travailleuses 
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <polyline points="6 9 12 15 18 9" />
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="8.5" cy="7" r="4" />
+              <line x1="20" y1="8" x2="20" y2="14" />
+              <line x1="23" y1="11" x2="17" y2="11" />
             </svg>
-          </summary>
-          <p>
-            Par son analyse, ses propositions et son action, elle agit pour que
-            prévalent dans la société les idéaux de liberté, d’égalité, de
-            justice, de laïcité, de fraternité et de solidarité. Elle se bat
-            pour que ces idéaux se traduisent dans des garanties individuelles
-            et collectives&nbsp;: le droit à la formation, à l’emploi, à la
-            protection sociale, les moyens de vivre dignement au travail, dans
-            la famille et dans la collectivité, la liberté d’opinion et
-            d’expression, d’action syndicale, de grève et d’intervention dans la
-            vie sociale et économique, à l’entreprise comme dans la société.
+            Rejoignez-nous
+          </a>
+        </div>
+        <div class="affiliations reveal reveal-delay-1">
+          <p class="affiliations-intro">
+            Au sein de la Confédération Générale du Travail (CGT), la CGT SEMA
+            est rattachée&nbsp;:
           </p>
-          <p>
-            Elle agit pour une société démocratique, libérée de l’exploitation
-            capitaliste et des autres formes d’exploitation et de domination,
-            contre les discriminations de toutes sortes, le racisme, la
-            xénophobie et toutes les exclusions.
-          </p>
-          <p>
-            Elle agit pour promouvoir l’égalité entre les femmes et les hommes,
-            les libertés et les droits syndicaux, le plein exercice de la
-            citoyenneté, la défense de l’environnement, pour la paix et le
-            désarmement, pour les droits de l’homme et le rapprochement des
-            peuples.
-          </p>
-          <p>
-            Les mutations du monde et des sociétés appellent de nouvelles
-            conquêtes sociales garantissant les droits fondamentaux des
-            personnes et le respect des peuples, assurant que les richesses,
-            fruit du travail des hommes, financent le progrès social, le
-            bien-être et qu’elles concourent, au travers d’un nouveau type de
-            développement, à la sauvegarde de la planète.
-          </p>
-          <p>
-            Soumise à la logique du profit, la société actuelle est traversée
-            par la lutte des classes et par de multiples contradictions dont les
-            conséquences conduisent à des inégalités et exclusions majeures, des
-            affrontements d’intérêts, des tensions internationales, des menaces
-            de guerre et des conflits armés. Les salariés ont besoin de se
-            rassembler comme tels pour se défendre, conquérir leur émancipation
-            individuelle et collective et participer à la transformation de la
-            société et du monde.
-          </p>
-          <p>
-            Ouvert à toutes les diversités, riche des différences d’opinion, le
-            syndicalisme dont l’ambition est d’être solidaire, uni et
-            rassembleur, constitue pour les salariés un moyen essentiel pour
-            relever les enjeux contemporains.
-          </p>
-          <p>
-            La Confédération Générale du Travail, attachée aux principes
-            fondateurs du syndicalisme confédéré et interprofessionnel, oeuvre
-            au rassemblement de tous les salariés dans leur diversité, à l’unité
-            du mouvement syndical national, européen et international.
-          </p>
-          <p>
-            Les principes d’égalité, de solidarité, d’écoute, de tolérance et
-            d’épanouissement des diversités pour lesquels elle oeuvre, animent
-            la vie démocratique en son sein.&nbsp;»
-          </p>
-        </details>
-      </blockquote>
-      <figcaption>
-        Préambule des statuts de la CGT — 51<sup>e</sup>&nbsp;congrès, 2016
-      </figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- Branches -->
-<section class="section section-branches" id="branches">
-  <div class="section-inner">
-    <span class="section-label reveal">Branches</span>
-    <h2 class="section-title reveal">
-      Les conventions collectives de notre champ
-    </h2>
-    <p class="section-desc reveal">
-      Sur le champ professionnel des sociétés d’études, le syndicat CGT SEMA
-      rassemble les salarié·es des conventions collectives&nbsp;:
-    </p>
-    <div class="branches-table-wrap reveal">
-      <table class="branches-table">
-        <caption class="sr-only">
-          Conventions collectives du champ de la CGT SEMA, par numéro IDCC
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">IDCC</th>
-            <th scope="col">Intitulé de la convention collective</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>0787</td>
-            <td>
-              Cabinets d’experts-comptables et de commissaires aux comptes
-            </td>
-          </tr>
-          <tr>
-            <td>0915</td>
-            <td>
-              Entreprises d’expertises en matière d’évaluations industrielles et
-              commerciales
-            </td>
-          </tr>
-          <tr>
-            <td>1486</td>
-            <td>
-              Bureaux d’études techniques, des cabinets d’ingénieurs-conseils et
-              des sociétés de conseils
-            </td>
-          </tr>
-          <tr>
-            <td>1951</td>
-            <td>Cabinets ou entreprises d’expertises en automobile</td>
-          </tr>
-          <tr>
-            <td>2098</td>
-            <td>
-              Personnel des prestataires de services dans le domaine du secteur
-              tertiaire
-            </td>
-          </tr>
-          <tr>
-            <td>2205</td>
-            <td>Notariat</td>
-          </tr>
-          <tr>
-            <td>3219</td>
-            <td>Salariés en portage salarial</td>
-          </tr>
-          <tr>
-            <td>3244</td>
-            <td>Professions réglementées auprès des juridictions</td>
-          </tr>
-          <tr>
-            <td>3250</td>
-            <td>Commissaires de justice et sociétés de ventes volontaires</td>
-          </tr>
-          <tr>
-            <td>3253</td>
-            <td>Salariés des cabinets d’avocats</td>
-          </tr>
-          <tr>
-            <td>5025</td>
-            <td>Personnels des organismes de développement économique</td>
-          </tr>
-        </tbody>
-      </table>
+          <ul class="affiliation-list">
+            <li>
+              <a
+                class="affiliation-card"
+                href="https://fsetud-cgt.fr/"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="affiliation-level">National</span>
+                <span class="affiliation-name">
+                  à la Fédération CGT des Sociétés d’études
+                </span>
+                <span class="affiliation-url">
+                  fsetud-cgt.fr
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                  <span class="sr-only">(nouvel onglet)</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="affiliation-card"
+                href="https://www.cgtmontpellier.fr/"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="affiliation-level">Local</span>
+                <span class="affiliation-name">
+                  à l’Union Locale CGT de Montpellier
+                </span>
+                <span class="affiliation-url">
+                  cgtmontpellier.fr
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                  <span class="sr-only">(nouvel onglet)</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="affiliation-card"
+                href="https://herault.cgt.fr/"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="affiliation-level">Départemental</span>
+                <span class="affiliation-name">
+                  à l’Union Départementale CGT de l’Hérault
+                </span>
+                <span class="affiliation-url">
+                  herault.cgt.fr
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                  <span class="sr-only">(nouvel onglet)</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Contact -->
-<section class="cta-banner" id="contact">
-  <div class="cta-inner">
-    <span class="section-label reveal">Contact</span>
-    <h2 class="cta-title reveal">Rejoignez le mouvement</h2>
-    <p class="cta-desc reveal reveal-delay-1">
-      Vous travaillez dans une société d’études à Montpellier ou dans son
-      agglomération&nbsp;? Ensemble, faisons entendre nos voix.
-    </p>
-    <div class="cta-actions reveal reveal-delay-2">
-      <a href="/contact/" class="btn btn-primary" id="cta-contact">
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
+  <!-- Organisation -->
+  <section class="section section-organisation" id="organisation">
+    <div class="section-inner">
+      <div class="org-content">
+        <div class="org-text reveal">
+          <span class="section-label">Notre organisation</span>
+          <h2 class="section-title">
+            Un mode d'organisation adapté aux réalités du terrain
+          </h2>
+          <p>
+            La CGT SEMA s’adresse aux salarié·es des sociétés d’études, souvent
+            isolé·es dans leur entreprise. Son fonctionnement repose sur trois
+            piliers&nbsp;:
+          </p>
+          <ol class="org-points">
+            <li>
+              <span class="org-point-num" aria-hidden="true">
+                01
+              </span>
+              <div>
+                <h3>Syndiquer les isolé·es</h3>
+                <p>
+                  Permettre à chaque salarié·e, même seul·e dans son entreprise,
+                  de rejoindre un collectif.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="org-point-num" aria-hidden="true">
+                02
+              </span>
+              <div>
+                <h3>Se réunir régulièrement</h3>
+                <p>
+                  De nombreuses réunions à la
+                  <strong>Maison des syndicats de Montpellier</strong> pour
+                  construire des revendications communes.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="org-point-num" aria-hidden="true">
+                03
+              </span>
+              <div>
+                <h3>Agir avec l’Union locale</h3>
+                <p>
+                  Un <strong>lien actif avec l’Union locale CGT</strong> de
+                  Montpellier.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <div class="org-quote">
+            <p>
+              « Le syndicat SEMA a choisi un mode d'organisation qui permet la
+              syndicalisation de camarades isolé·es qui travaillent dans des
+              bureaux d'études afin de mener une réflexion collective sur des
+              revendications communes. Afin d'impulser une dynamique de groupe,
+              le SEMA organise de nombreuses réunions au sein de la Maison des
+              syndicats et restent en lien actif avec notre Union locale. »
+            </p>
+            <cite>— Extrait des textes statutaires du SEMA</cite>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Se syndiquer -->
+  <section class="section section-adherer" id="adherer">
+    <div class="section-inner">
+      <span class="section-label reveal">Se syndiquer</span>
+      <h2 class="manifesto reveal">
+        Se syndiquer, c’est d’abord exprimer la volonté de
+        <em>ne pas rester isolé·e</em>, d’être acteur ou actrice de son avenir,
+        de prendre en mains ses affaires.
+      </h2>
+      <div class="adherer-grid">
+        <div class="adherer-text reveal">
+          <p>
+            La CGT invite chacune et chacun de ses syndiqué·es à
+            <strong>
+              prendre sa place dans l’action et l’activité syndicale, à s’y
+              investir, à s’y épanouir
+            </strong>
+            selon ses souhaits et ses possibilités. Car la CGT, ce n’est pas
+            «&nbsp;les autres&nbsp;»&nbsp;; la vraie force de la CGT, c’est
+            l’action conjuguée et cohérente de ses adhérent·es pour améliorer la
+            situation de toutes et tous.
+          </p>
+          <p>
+            La CGT se construit au travers et par la participation des
+            syndiqué·es. Leur diversité et leurs différences conjuguées au
+            respect, à la tolérance, à l’écoute et à la démocratie font toute la
+            richesse et le dynamisme de la CGT.
+          </p>
+        </div>
+        <ul class="adherer-rights reveal reveal-delay-1">
+          <li class="right-item">
+            <div class="right-icon" aria-hidden="true">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div>
+              <h3>Un droit pour chaque salarié</h3>
+              <p>
+                <strong>Se syndiquer est un droit pour chaque salarié</strong>,
+                tout comme participer à la vie et au fonctionnement de la CGT en
+                acquittant une cotisation.
+              </p>
+            </div>
+          </li>
+          <li class="right-item">
+            <div class="right-icon" aria-hidden="true">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+            </div>
+            <div>
+              <h3>Formation et information</h3>
+              <p>
+                Cet engagement ouvre notamment le
+                <strong>droit à la formation syndicale</strong> et celui de
+                recevoir de l’information (tracts, bulletins fédéraux, infos
+                locales ou départementales, publications confédérales).
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="adherer-footer reveal">
+        <a
+          href="/contact/?objet=adhesion"
+          class="btn btn-primary"
+          id="adherer-cta-join"
         >
-          <path
-            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-          />
-          <polyline points="22,6 12,13 2,6" />
-        </svg>
-        Nous écrire
-      </a>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="8.5" cy="7" r="4" />
+            <line x1="20" y1="8" x2="20" y2="14" />
+            <line x1="23" y1="11" x2="17" y2="11" />
+          </svg>
+          Rejoignez-nous
+        </a>
+        <p class="source">
+          Texte issu de
+          <a href="https://www.cgt.fr/" target="_blank" rel="noopener">
+            cgt.fr<span class="sr-only"> (nouvel onglet)</span>
+          </a>
+        </p>
+      </div>
     </div>
-    <p class="cta-note reveal reveal-delay-2">
-      Via notre formulaire de contact&nbsp;: nom et email sont facultatifs.
-    </p>
-  </div>
-</section>
+  </section>
+
+  <!-- Valeurs de la CGT -->
+  <section class="section section-valeurs" id="valeurs">
+    <div class="section-inner valeurs-grid">
+      <div class="valeurs-intro reveal">
+        <span class="section-label">Nos valeurs</span>
+        <h2 class="section-title">Valeurs de la CGT</h2>
+        <p>
+          Les valeurs de la CGT, partagées par les syndicats qui la composent,
+          sont décrites dans le préambule de ses statuts, adoptés au 51
+          <sup>e</sup>&nbsp;congrès en 2016.
+        </p>
+        <ul class="value-tags" aria-label="Idéaux défendus par la CGT">
+          <li>Liberté</li>
+          <li>Égalité</li>
+          <li>Justice</li>
+          <li>Laïcité</li>
+          <li>Fraternité</li>
+          <li>Solidarité</li>
+        </ul>
+      </div>
+      <figure class="statuts reveal reveal-delay-1">
+        <blockquote class="statuts-quote">
+          <p>
+            «&nbsp;Le syndicalisme est né de la double volonté des salariés de
+            défendre leurs intérêts immédiats et de participer à la
+            transformation de la société.
+          </p>
+          <p>
+            Depuis sa création, il a joué un rôle déterminant dans la conquête
+            de garanties sociales qui ont contribué à changer la condition
+            humaine.
+          </p>
+          <p>
+            Fidèle à ses origines, à la charte d’Amiens de 1906, héritière des
+            valeurs humanistes et internationalistes qui ont présidé à sa
+            constitution, considérant la pleine validité des principes
+            d’indépendance, de démocratie, de respect mutuel et de cohésion
+            contenus dans le préambule des statuts de 1936 (intégré aux présents
+            statuts), la Confédération Générale du Travail défend les intérêts
+            de tous les salariés sans exclusive, en tous temps et en tous lieux.
+            Elle intervient en conséquence librement sur tous les champs de la
+            vie sociale, elle participe au mouvement de transformation sociale.
+          </p>
+          <details class="statuts-more">
+            <summary>
+              <span class="more-open">Lire la suite du préambule</span>
+              <span class="more-close">Masquer la suite</span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <p>
+              Par son analyse, ses propositions et son action, elle agit pour
+              que prévalent dans la société les idéaux de liberté, d’égalité, de
+              justice, de laïcité, de fraternité et de solidarité. Elle se bat
+              pour que ces idéaux se traduisent dans des garanties individuelles
+              et collectives&nbsp;: le droit à la formation, à l’emploi, à la
+              protection sociale, les moyens de vivre dignement au travail, dans
+              la famille et dans la collectivité, la liberté d’opinion et
+              d’expression, d’action syndicale, de grève et d’intervention dans
+              la vie sociale et économique, à l’entreprise comme dans la
+              société.
+            </p>
+            <p>
+              Elle agit pour une société démocratique, libérée de l’exploitation
+              capitaliste et des autres formes d’exploitation et de domination,
+              contre les discriminations de toutes sortes, le racisme, la
+              xénophobie et toutes les exclusions.
+            </p>
+            <p>
+              Elle agit pour promouvoir l’égalité entre les femmes et les
+              hommes, les libertés et les droits syndicaux, le plein exercice de
+              la citoyenneté, la défense de l’environnement, pour la paix et le
+              désarmement, pour les droits de l’homme et le rapprochement des
+              peuples.
+            </p>
+            <p>
+              Les mutations du monde et des sociétés appellent de nouvelles
+              conquêtes sociales garantissant les droits fondamentaux des
+              personnes et le respect des peuples, assurant que les richesses,
+              fruit du travail des hommes, financent le progrès social, le
+              bien-être et qu’elles concourent, au travers d’un nouveau type de
+              développement, à la sauvegarde de la planète.
+            </p>
+            <p>
+              Soumise à la logique du profit, la société actuelle est traversée
+              par la lutte des classes et par de multiples contradictions dont
+              les conséquences conduisent à des inégalités et exclusions
+              majeures, des affrontements d’intérêts, des tensions
+              internationales, des menaces de guerre et des conflits armés. Les
+              salariés ont besoin de se rassembler comme tels pour se défendre,
+              conquérir leur émancipation individuelle et collective et
+              participer à la transformation de la société et du monde.
+            </p>
+            <p>
+              Ouvert à toutes les diversités, riche des différences d’opinion,
+              le syndicalisme dont l’ambition est d’être solidaire, uni et
+              rassembleur, constitue pour les salariés un moyen essentiel pour
+              relever les enjeux contemporains.
+            </p>
+            <p>
+              La Confédération Générale du Travail, attachée aux principes
+              fondateurs du syndicalisme confédéré et interprofessionnel, oeuvre
+              au rassemblement de tous les salariés dans leur diversité, à
+              l’unité du mouvement syndical national, européen et international.
+            </p>
+            <p>
+              Les principes d’égalité, de solidarité, d’écoute, de tolérance et
+              d’épanouissement des diversités pour lesquels elle oeuvre, animent
+              la vie démocratique en son sein.&nbsp;»
+            </p>
+          </details>
+        </blockquote>
+        <figcaption>
+          Préambule des statuts de la CGT — 51<sup>e</sup>&nbsp;congrès, 2016
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Branches -->
+  <section class="section section-branches" id="branches">
+    <div class="section-inner">
+      <span class="section-label reveal">Branches</span>
+      <h2 class="section-title reveal">
+        Les conventions collectives de notre champ
+      </h2>
+      <p class="section-desc reveal">
+        Sur le champ professionnel des sociétés d’études, le syndicat CGT SEMA
+        rassemble les salarié·es des conventions collectives&nbsp;:
+      </p>
+      <div class="branches-table-wrap reveal">
+        <table class="branches-table">
+          <caption class="sr-only">
+            Conventions collectives du champ de la CGT SEMA, par numéro IDCC
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">IDCC</th>
+              <th scope="col">Intitulé de la convention collective</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>0787</td>
+              <td>
+                Cabinets d’experts-comptables et de commissaires aux comptes
+              </td>
+            </tr>
+            <tr>
+              <td>0915</td>
+              <td>
+                Entreprises d’expertises en matière d’évaluations industrielles
+                et commerciales
+              </td>
+            </tr>
+            <tr>
+              <td>1486</td>
+              <td>
+                Bureaux d’études techniques, des cabinets d’ingénieurs-conseils
+                et des sociétés de conseils
+              </td>
+            </tr>
+            <tr>
+              <td>1951</td>
+              <td>Cabinets ou entreprises d’expertises en automobile</td>
+            </tr>
+            <tr>
+              <td>2098</td>
+              <td>
+                Personnel des prestataires de services dans le domaine du
+                secteur tertiaire
+              </td>
+            </tr>
+            <tr>
+              <td>2205</td>
+              <td>Notariat</td>
+            </tr>
+            <tr>
+              <td>3219</td>
+              <td>Salariés en portage salarial</td>
+            </tr>
+            <tr>
+              <td>3244</td>
+              <td>Professions réglementées auprès des juridictions</td>
+            </tr>
+            <tr>
+              <td>3250</td>
+              <td>Commissaires de justice et sociétés de ventes volontaires</td>
+            </tr>
+            <tr>
+              <td>3253</td>
+              <td>Salariés des cabinets d’avocats</td>
+            </tr>
+            <tr>
+              <td>5025</td>
+              <td>Personnels des organismes de développement économique</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="cta-banner" id="contact">
+    <div class="cta-inner">
+      <span class="section-label reveal">Contact</span>
+      <h2 class="cta-title reveal">Rejoignez le mouvement</h2>
+      <p class="cta-desc reveal reveal-delay-1">
+        Vous travaillez dans une société d’études à Montpellier ou dans son
+        agglomération&nbsp;? Ensemble, faisons entendre nos voix.
+      </p>
+      <div class="cta-actions reveal reveal-delay-2">
+        <a href="/contact/" class="btn btn-primary" id="cta-contact">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          Nous écrire
+        </a>
+      </div>
+      <p class="cta-note reveal reveal-delay-2">
+        Via notre formulaire de contact&nbsp;: nom et email sont facultatifs.
+      </p>
+    </div>
+  </section>
 </Base>

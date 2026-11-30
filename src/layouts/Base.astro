@@ -30,10 +30,18 @@ const year = new Date().getFullYear();
           <span class="logo-cgt">CGT</span> <span class="logo-sema">SEMA</span>
         </a>
         <nav class="nav" id="main-nav">
-          <a href="/#presentation" class="nav-link">Qui sommes-nous</a>
-          <a href="/#adherer" class="nav-link">Se syndiquer</a>
-          <a href="/#valeurs" class="nav-link">Valeurs</a>
-          <a href="/#branches" class="nav-link">Branches</a>
+          <a href="/#presentation" class="nav-link">
+            Qui sommes-nous
+          </a>
+          <a href="/#adherer" class="nav-link">
+            Se syndiquer
+          </a>
+          <a href="/#valeurs" class="nav-link">
+            Valeurs
+          </a>
+          <a href="/#branches" class="nav-link">
+            Branches
+          </a>
           <a href="/contact/" class="btn btn-contact" id="btn-contact">
             <svg
               width="18"
@@ -45,31 +53,33 @@ const year = new Date().getFullYear();
               stroke-linecap="round"
               stroke-linejoin="round"
             >
-              <path
-                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-              />
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
               <polyline points="22,6 12,13 2,6" />
             </svg>
             Nous contacter
           </a>
         </nav>
         <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu">
-          <span></span><span></span><span></span>
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
       </div>
     </header>
 
     <!-- Main Content -->
-    <main><slot /></main>
+    <main>
+      <slot />
+    </main>
 
     <!-- Footer -->
     <footer class="site-footer" id="site-footer">
       <div class="footer-inner">
         <div class="footer-brand">
-          <span class="footer-logo"
-            ><span class="logo-cgt">CGT</span>
-            <span class="logo-sema">SEMA</span></span
-          >
+          <span class="footer-logo">
+            <span class="logo-cgt">CGT</span>
+            <span class="logo-sema">SEMA</span>
+          </span>
           <p class="footer-tagline">
             Syndicat CGT des salarié·es des sociétés d’études — Montpellier et
             son agglomération
@@ -88,7 +98,9 @@ const year = new Date().getFullYear();
           <h4>Nous retrouver</h4>
           <p>Maison des Syndicats</p>
           <p>Montpellier, France</p>
-          <a href="/contact/" class="footer-cta">Écrire au syndicat →</a>
+          <a href="/contact/" class="footer-cta">
+            Écrire au syndicat →
+          </a>
         </div>
       </div>
       <div class="footer-bottom">
