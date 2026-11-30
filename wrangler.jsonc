@@ -1,16 +1,16 @@
 {
+  "$schema": "./node_modules/wrangler/config-schema.json",
   // Worker Cloudflare généré par Astro (@astrojs/cloudflare) :
   // pages prérendues servies en statique + route /api/contact à la demande.
-  // `main` et le dossier des assets sont fournis par l'adaptateur.
+  // `main` et les assets (binding ASSETS, dossier dist/client) sont fournis
+  // par l'adaptateur.
   "name": "site-cgt-sema",
   "compatibility_date": "2026-11-27",
   "observability": {
-    "enabled": true,
-  },
-  "assets": {
-    "binding": "ASSETS",
+    "enabled": false,
   },
   "workers_dev": true,
+  "preview_urls": false,
   // Conserve les variables définies dans le tableau de bord Cloudflare
   // (CONTACT_EMAIL, FROM_EMAIL) au lieu de les effacer à chaque déploiement
   "keep_vars": true,
