@@ -1351,7 +1351,12 @@ section[id] {
   }
 
   .hero-logo img {
-    width: 180px;
+    width: 160px;
+    margin: 0 auto;
+  }
+
+  .contact-logo {
+    display: none;
   }
 
   .valeurs-intro {
@@ -1400,6 +1405,16 @@ section[id] {
     display: flex;
   }
 
+  .hero-content {
+    padding-top: 96px;
+    padding-bottom: 64px;
+    gap: 32px;
+  }
+
+  .hero-badge {
+    margin-bottom: 20px;
+  }
+
   .hero h1 {
     font-size: 2.4rem;
     letter-spacing: -1px;
@@ -1407,6 +1422,15 @@ section[id] {
 
   .hero h1 br {
     display: none;
+  }
+
+  .hero-subtitle {
+    margin-bottom: 28px;
+  }
+
+  .contact-page {
+    padding-top: 96px;
+    padding-bottom: 64px;
   }
 
   .contact-form-wrapper {
