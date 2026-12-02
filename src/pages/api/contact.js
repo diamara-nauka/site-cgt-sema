@@ -31,7 +31,13 @@ export async function POST({ request }) {
 
   try {
     const body = await request.json();
-    const { name, email, message, objet } = body;
+    const { name, email, phone, message, objet } = body;
+
+    const escapeHtml = (value) =>
+      String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
 
     // Objet de la demande : liste fermée, sinon « Autre demande »
     const OBJETS = {
@@ -67,20 +73,24 @@ export async function POST({ request }) {
         <div style="background: #1a1a1a; padding: 32px; border-radius: 0 0 8px 8px; color: #e0e0e0;">
           <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
             <tr>
-              <td style="padding: 8px 0; color: #888; width: 80px;">Objet</td>
+              <td style="padding: 8px 0; color: #888; width: 96px;">Objet</td>
               <td style="padding: 8px 0; color: #f0f0f0;">${objetLabel}</td>
             </tr>
             <tr>
-              <td style="padding: 8px 0; color: #888; width: 80px;">Nom</td>
-              <td style="padding: 8px 0; color: #f0f0f0;">${name || "Non renseigné"}</td>
+              <td style="padding: 8px 0; color: #888; width: 96px;">Nom</td>
+              <td style="padding: 8px 0; color: #f0f0f0;">${name ? escapeHtml(name) : "Non renseigné"}</td>
             </tr>
             <tr>
               <td style="padding: 8px 0; color: #888;">Email</td>
-              <td style="padding: 8px 0; color: #f0f0f0;">${email || "Non renseigné"}</td>
+              <td style="padding: 8px 0; color: #f0f0f0;">${email ? escapeHtml(email) : "Non renseigné"}</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0; color: #888;">Téléphone</td>
+              <td style="padding: 8px 0; color: #f0f0f0;">${phone ? escapeHtml(phone) : "Non renseigné"}</td>
             </tr>
           </table>
           <div style="background: #252525; border-left: 3px solid #D11313; padding: 20px; border-radius: 4px;">
-            <p style="margin: 0; white-space: pre-wrap; line-height: 1.7; color: #e0e0e0;">${message.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
+            <p style="margin: 0; white-space: pre-wrap; line-height: 1.7; color: #e0e0e0;">${escapeHtml(message)}</p>
           </div>
           <p style="margin-top: 24px; font-size: 12px; color: #666;">
             Ce message a été envoyé depuis le formulaire de contact du site CGT SEMA.

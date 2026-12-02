@@ -15,9 +15,25 @@ const description =
         <h1>Écrivez-nous</h1>
         <p>
           Une question sur vos droits ? Envie de rejoindre le syndicat ? Besoin
-          d'un accompagnement ? N'hésitez pas à nous écrire, nous vous
+          d’un accompagnement ? N’hésitez pas à nous écrire, nous vous
           répondrons dans les meilleurs délais.
         </p>
+        <p class="contact-recontact">
+          Vos coordonnées restent facultatives, mais pensez à indiquer votre
+          <strong>email</strong> ou votre <strong>téléphone</strong> si vous
+          souhaitez que nous puissions vous recontacter.
+        </p>
+        <address class="contact-address">
+          <strong>Maison des syndicats</strong>
+          474 allée Henri II de Montmorency, 34000 Montpellier
+        </address>
+        <img
+          src="/logo-cgt-sema.jpg"
+          alt="Logo CGT SEMA — Sociétés d’études de Montpellier et agglomération"
+          class="contact-logo"
+          width="500"
+          height="673"
+        />
       </div>
 
       <!-- Right: Form -->
@@ -64,7 +80,23 @@ const description =
               placeholder="votre@email.com"
               autocomplete="email"
             />
-            <p class="form-hint">Pour que nous puissions vous répondre</p>
+          </div>
+          <div class="form-group">
+            <label for="contact-phone" class="form-label">
+              Téléphone (optionnel)
+            </label>
+            <input
+              type="tel"
+              id="contact-phone"
+              name="phone"
+              class="form-input"
+              placeholder="06 12 34 56 78"
+              autocomplete="tel"
+            />
+            <p class="form-hint">
+              Recommandé&nbsp;: laissez un email ou un numéro de téléphone pour
+              que nous puissions vous recontacter.
+            </p>
           </div>
           <div class="form-group">
             <label for="contact-message" class="form-label">
@@ -141,6 +173,7 @@ const description =
             objet: objetSelect.value,
             name: document.getElementById("contact-name").value.trim(),
             email: document.getElementById("contact-email").value.trim(),
+            phone: document.getElementById("contact-phone").value.trim(),
             message,
           }),
         });

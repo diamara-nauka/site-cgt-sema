@@ -11,57 +11,72 @@ const description =
   <!-- Hero -->
   <section class="hero" id="hero">
     <div class="hero-content">
-      <div class="hero-badge">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          aria-hidden="true"
-        >
-          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-          <circle cx="12" cy="10" r="3" />
-        </svg>
-        Montpellier &amp; agglomération
-      </div>
-      <h1>
-        Le syndicat CGT
-        <br />
-        des salarié·es des
-        <br />
-        <span class="highlight">sociétés d’études</span>
-      </h1>
-      <p class="hero-subtitle">
-        La CGT SEMA regroupe les travailleurs et les travailleuses des sociétés
-        d’études sur Montpellier et son agglomération.
-      </p>
-      <div class="hero-actions">
-        <a
-          href="/contact/?objet=adhesion"
-          class="btn btn-primary"
-          id="hero-cta-join"
-        >
+      <div class="hero-text">
+        <div class="hero-badge">
           <svg
-            width="18"
-            height="18"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
             stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
             aria-hidden="true"
           >
-            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-            <circle cx="8.5" cy="7" r="4" />
-            <line x1="20" y1="8" x2="20" y2="14" />
-            <line x1="23" y1="11" x2="17" y2="11" />
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+            <circle cx="12" cy="10" r="3" />
           </svg>
-          Rejoignez-nous
-        </a>
-        <a href="#presentation" class="btn btn-outline" id="hero-cta-discover">
-          Découvrir la CGT SEMA
-        </a>
+          Montpellier &amp; agglomération
+        </div>
+        <h1>
+          Le syndicat CGT
+          <br />
+          des salarié·es des
+          <br />
+          <span class="highlight">sociétés d’études</span>
+        </h1>
+        <p class="hero-subtitle">
+          La CGT SEMA regroupe les travailleurs et les travailleuses des
+          sociétés d’études sur Montpellier et son agglomération.
+        </p>
+        <div class="hero-actions">
+          <a
+            href="/contact/?objet=adhesion"
+            class="btn btn-primary"
+            id="hero-cta-join"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="8.5" cy="7" r="4" />
+              <line x1="20" y1="8" x2="20" y2="14" />
+              <line x1="23" y1="11" x2="17" y2="11" />
+            </svg>
+            Rejoignez-nous
+          </a>
+          <a
+            href="#presentation"
+            class="btn btn-outline"
+            id="hero-cta-discover"
+          >
+            Découvrir la CGT SEMA
+          </a>
+        </div>
+      </div>
+      <div class="hero-logo">
+        <img
+          src="/logo-cgt-sema.jpg"
+          alt="Logo CGT SEMA — Sociétés d’études de Montpellier et agglomération"
+          width="500"
+          height="673"
+          fetchpriority="high"
+        />
       </div>
     </div>
   </section>
@@ -566,8 +581,8 @@ const description =
             <tr>
               <td>1486</td>
               <td>
-                Bureaux d’études techniques, des cabinets d’ingénieurs-conseils
-                et des sociétés de conseils
+                Bureaux d’études techniques, cabinets d’ingénieurs-conseils et
+                sociétés de conseils
               </td>
             </tr>
             <tr>
@@ -614,6 +629,14 @@ const description =
   <!-- Contact -->
   <section class="cta-banner" id="contact">
     <div class="cta-inner">
+      <img
+        src="/logo-cgt-sema.jpg"
+        alt="Logo CGT SEMA — Sociétés d’études de Montpellier et agglomération"
+        class="cta-logo"
+        width="500"
+        height="673"
+        loading="lazy"
+      />
       <span class="section-label">Contact</span>
       <h2 class="cta-title">Rejoignez le mouvement</h2>
       <p class="cta-desc">
@@ -640,7 +663,8 @@ const description =
         </a>
       </div>
       <p class="cta-note">
-        Via notre formulaire de contact&nbsp;: nom et email sont facultatifs.
+        Via notre formulaire de contact&nbsp;: coordonnées facultatives (pensez
+        à laisser un email ou un téléphone pour être recontacté·e).
       </p>
     </div>
   </section>
