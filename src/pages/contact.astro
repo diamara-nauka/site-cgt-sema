@@ -15,10 +15,10 @@ const turnstileSiteKey =
     href="https://challenges.cloudflare.com"
   />
   <script
+    id="turnstile-script"
     slot="head"
     is:inline
-    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-    async
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
     defer
   ></script>
   <section class="contact-page" id="contact-page">
@@ -137,12 +137,8 @@ const turnstileSiteKey =
           </div>
           <div class="form-group form-turnstile">
             <div
-              class="cf-turnstile"
+              id="turnstile-container"
               data-sitekey={turnstileSiteKey}
-              data-action="contact"
-              data-theme="light"
-              data-language="fr"
-              data-size="flexible"
             ></div>
           </div>
           <button
@@ -166,7 +162,41 @@ const turnstileSiteKey =
             Envoyer le message
           </button>
         </form>
-        <div id="form-status" class="form-status"></div>
+        <div
+          id="form-success"
+          class="form-success"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <div class="form-success-icon" aria-hidden="true">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <h2>Message envoyé</h2>
+          <p>
+            Merci pour votre message. Nous vous répondrons dans les meilleurs
+            délais.
+          </p>
+          <button
+            type="button"
+            class="btn btn-outline form-success-reset"
+            id="btn-new-message"
+          >
+            Envoyer un autre message
+          </button>
+        </div>
+        <div id="form-status" class="form-status" role="alert"></div>
       </div>
     </div>
   </section>
@@ -174,8 +204,36 @@ const turnstileSiteKey =
   <script>
     const form = document.getElementById("contact-form");
     const status = document.getElementById("form-status");
+    const successPanel = document.getElementById("form-success");
+    const newMessageBtn = document.getElementById("btn-new-message");
     const submitBtn = document.getElementById("btn-submit");
     const objetSelect = document.getElementById("contact-objet");
+    const turnstileContainer = document.getElementById("turnstile-container");
+    let turnstileWidgetId = null;
+
+    function renderTurnstile() {
+      if (!window.turnstile || !turnstileContainer || turnstileWidgetId !== null) {
+        return;
+      }
+      // Le mode flexible impose 300px minimum : on bascule en compact (150px) si l'écran est trop étroit
+      const useCompact = turnstileContainer.clientWidth < 300;
+      turnstileContainer.classList.toggle("is-compact", useCompact);
+      turnstileWidgetId = window.turnstile.render(turnstileContainer, {
+        sitekey: turnstileContainer.dataset.sitekey,
+        action: "contact",
+        theme: "light",
+        language: "fr",
+        size: useCompact ? "compact" : "flexible",
+      });
+    }
+
+    if (window.turnstile) {
+      renderTurnstile();
+    } else {
+      document
+        .getElementById("turnstile-script")
+        ?.addEventListener("load", renderTurnstile, { once: true });
+    }
 
     // Pré-sélection de l'objet depuis l'URL (ex. /contact/?objet=adhesion)
     const objetParam = new URLSearchParams(window.location.search).get("objet");
@@ -183,8 +241,25 @@ const turnstileSiteKey =
       objetSelect.value = objetParam;
     }
 
+    newMessageBtn.addEventListener("click", () => {
+      successPanel.hidden = true;
+      form.hidden = false;
+      status.className = "form-status";
+      status.textContent = "";
+      // Réinitialise Turnstile une fois le formulaire redevenu visible
+      if (window.turnstile && turnstileWidgetId !== null) {
+        window.turnstile.reset(turnstileWidgetId);
+      } else {
+        renderTurnstile();
+      }
+      document.getElementById("contact-message").focus();
+    });
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+
+      status.className = "form-status";
+      status.textContent = "";
 
       const message = document.getElementById("contact-message").value.trim();
       if (!message) {
@@ -193,10 +268,10 @@ const turnstileSiteKey =
         return;
       }
 
-      const turnstileInput = form.querySelector(
-        'input[name="cf-turnstile-response"]',
-      );
-      const turnstileToken = turnstileInput ? turnstileInput.value.trim() : "";
+      const turnstileToken =
+        window.turnstile && turnstileWidgetId !== null
+          ? (window.turnstile.getResponse(turnstileWidgetId) || "").trim()
+          : "";
       if (!turnstileToken) {
         status.className = "form-status error";
         status.textContent =
@@ -210,6 +285,8 @@ const turnstileSiteKey =
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation: spin 1s linear infinite"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
       Envoi en cours...
     `;
+
+      let succeeded = false;
 
       try {
         const res = await fetch("/api/contact", {
@@ -226,13 +303,25 @@ const turnstileSiteKey =
           }),
         });
 
-        const data = await res.json();
+        let data = {};
+        try {
+          data = await res.json();
+        } catch {
+          // Réponse non-JSON (ex. page 429 Cloudflare)
+        }
+
+        if (res.status === 429) {
+          throw new Error(
+            "Trop de tentatives. Veuillez patienter quelques secondes avant de réessayer.",
+          );
+        }
 
         if (res.ok) {
-          status.className = "form-status success";
-          status.textContent =
-            "✓ Message envoyé avec succès ! Nous vous répondrons dans les meilleurs délais.";
+          succeeded = true;
           form.reset();
+          form.hidden = true;
+          successPanel.hidden = false;
+          successPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
         } else {
           throw new Error(data.error || "Erreur lors de l'envoi");
         }
@@ -242,9 +331,10 @@ const turnstileSiteKey =
           "✗ " +
           (err.message || "Une erreur est survenue. Veuillez réessayer.");
       } finally {
-        // Les jetons Turnstile sont à usage unique : on réinitialise le widget
-        if (window.turnstile) {
-          window.turnstile.reset();
+        // Sur erreur, le formulaire reste visible : on réinitialise Turnstile immédiatement.
+        // Sur succès, il sera réinitialisé si le visiteur clique « Envoyer un autre message ».
+        if (!succeeded && window.turnstile && turnstileWidgetId !== null) {
+          window.turnstile.reset(turnstileWidgetId);
         }
         submitBtn.disabled = false;
         submitBtn.innerHTML = `
