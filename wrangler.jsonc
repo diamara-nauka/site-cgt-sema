@@ -9,7 +9,7 @@
   "observability": {
     "enabled": false,
   },
-  "workers_dev": true,
+  "workers_dev": false,
   "preview_urls": false,
   // Conserve les variables définies dans le tableau de bord Cloudflare
   // (CONTACT_EMAIL, FROM_EMAIL) au lieu de les effacer à chaque déploiement
