@@ -11,7 +11,8 @@
   },
   "workers_dev": false,
   "preview_urls": false,
-  // Conserve les variables définies dans le tableau de bord Cloudflare
-  // (CONTACT_EMAIL, FROM_EMAIL) au lieu de les effacer à chaque déploiement
-  "keep_vars": true,
+  "vars": {
+    "CONTACT_EMAIL": "contact@cgt-sema.fr",
+    "FROM_EMAIL": "noreply@cgt-sema.fr"
+  },
 }
