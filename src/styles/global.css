@@ -1179,6 +1179,20 @@ section[id] {
   margin-top: 6px;
 }
 
+/* Champ piège anti-spam (hors écran, sans display:none) */
+.form-hp {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-turnstile {
+  margin-bottom: 20px;
+}
+
 .btn-submit {
   width: 100%;
   padding: 16px 32px;

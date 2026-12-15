@@ -9,9 +9,10 @@
  *
  * Variables d'environnement requises (tableau de bord Cloudflare :
  * Workers & Pages → site-cgt-sema → Settings → Variables and Secrets) :
- *   - RESEND_API_KEY : Clé API Resend (https://resend.com)
- *   - CONTACT_EMAIL  : Adresse email de destination (ex: contact@cgt-sema.fr)
- *   - FROM_EMAIL     : Adresse email d'envoi vérifiée dans Resend (ex: noreply@cgt-sema.fr)
+ *   - RESEND_API_KEY       : Clé API Resend (https://resend.com)
+ *   - TURNSTILE_SECRET_KEY : Clé secrète Cloudflare Turnstile
+ *   - CONTACT_EMAIL        : Adresse email de destination (ex: contact@cgt-sema.fr)
+ *   - FROM_EMAIL           : Adresse email d'envoi vérifiée dans Resend (ex: noreply@cgt-sema.fr)
  * En local : fichier .dev.vars (non versionné), lu par `astro dev`.
  */
 
@@ -20,18 +21,137 @@ import { env } from "cloudflare:workers";
 // Exécutée dans le Worker, pas prérendue au build
 export const prerender = false;
 
-export async function POST({ request }) {
-  // CORS headers
+const ALLOWED_ORIGINS = new Set([
+  "https://cgt-sema.fr",
+  "https://www.cgt-sema.fr",
+]);
+
+const ALLOWED_HOSTNAMES = new Set(["cgt-sema.fr", "www.cgt-sema.fr"]);
+const EXPECTED_ACTION = "contact";
+const MAX_TURNSTILE_TOKEN_LENGTH = 2048;
+
+function getCorsHeaders(request) {
+  const origin = request.headers.get("Origin");
   const headers = {
     "Content-Type": "application/json",
-    "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
   };
+  if (
+    origin &&
+    (ALLOWED_ORIGINS.has(origin) || origin.startsWith("http://localhost:"))
+  ) {
+    headers["Access-Control-Allow-Origin"] = origin;
+    headers["Vary"] = "Origin";
+  }
+  return headers;
+}
+
+export async function POST({ request }) {
+  const headers = getCorsHeaders(request);
 
   try {
     const body = await request.json();
-    const { name, email, phone, message, objet } = body;
+    const { name, email, phone, message, objet, website, turnstileToken } =
+      body;
+
+    // 1. Honeypot anti-spam : si rempli par un bot, on répond 200 sans rien envoyer
+    if (website && String(website).trim().length > 0) {
+      return new Response(
+        JSON.stringify({ success: true, message: "Message envoyé avec succès." }),
+        { status: 200, headers },
+      );
+    }
+
+    // 2. Vérification Cloudflare Turnstile côté serveur
+    if (!env.TURNSTILE_SECRET_KEY) {
+      console.error("TURNSTILE_SECRET_KEY non configurée dans le Worker.");
+      return new Response(
+        JSON.stringify({
+          error: "Service temporairement indisponible. Veuillez réessayer plus tard.",
+        }),
+        { status: 500, headers },
+      );
+    }
+
+    if (
+      !turnstileToken ||
+      typeof turnstileToken !== "string" ||
+      turnstileToken.trim().length === 0 ||
+      turnstileToken.length > MAX_TURNSTILE_TOKEN_LENGTH
+    ) {
+      return new Response(
+        JSON.stringify({
+          error: "Vérification anti-spam manquante. Veuillez réessayer.",
+        }),
+        { status: 400, headers },
+      );
+    }
+
+    const verifyBody = new URLSearchParams({
+      secret: env.TURNSTILE_SECRET_KEY,
+      response: turnstileToken,
+    });
+    const clientIp = request.headers.get("CF-Connecting-IP");
+    if (clientIp) {
+      verifyBody.set("remoteip", clientIp);
+    }
+
+    const turnstileRes = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: verifyBody,
+        signal: AbortSignal.timeout(10_000),
+      },
+    );
+
+    if (!turnstileRes.ok) {
+      console.error("Turnstile siteverify HTTP error:", turnstileRes.status);
+      return new Response(
+        JSON.stringify({
+          error:
+            "Impossible de valider la vérification anti-spam. Veuillez réessayer.",
+        }),
+        { status: 502, headers },
+      );
+    }
+
+    const turnstileOutcome = await turnstileRes.json();
+    const isLocalhost = new URL(request.url).hostname === "localhost";
+
+    if (!turnstileOutcome.success) {
+      console.warn(
+        "Turnstile rejected:",
+        JSON.stringify(turnstileOutcome["error-codes"] || []),
+      );
+      return new Response(
+        JSON.stringify({
+          error: "La vérification anti-spam a échoué. Veuillez réessayer.",
+        }),
+        { status: 403, headers },
+      );
+    }
+
+    if (
+      turnstileOutcome.action !== EXPECTED_ACTION ||
+      (!isLocalhost && !ALLOWED_HOSTNAMES.has(turnstileOutcome.hostname))
+    ) {
+      console.warn(
+        "Turnstile metadata mismatch:",
+        JSON.stringify({
+          action: turnstileOutcome.action,
+          hostname: turnstileOutcome.hostname,
+        }),
+      );
+      return new Response(
+        JSON.stringify({
+          error: "La vérification anti-spam a échoué. Veuillez réessayer.",
+        }),
+        { status: 403, headers },
+      );
+    }
 
     const escapeHtml = (value) =>
       String(value)
@@ -140,14 +260,10 @@ export async function POST({ request }) {
 }
 
 // Handle CORS preflight
-export function OPTIONS() {
+export function OPTIONS({ request }) {
   return new Response(null, {
     status: 204,
-    headers: {
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type",
-    },
+    headers: getCorsHeaders(request),
   });
 }
 
